@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 /**
  * Light/dark theme, persisted to localStorage.
@@ -22,8 +23,18 @@ export function useTheme() {
     }
   }, [theme])
 
+  // The whole page crossfades into the other theme (a view transition)
+  // instead of each colour snapping on its own; without view transitions,
+  // or for a visitor who prefers less motion, it simply switches.
   const toggle = useCallback(() => {
-    setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    const apply = () => {
+      document.documentElement.dataset.theme = next
+      flushSync(() => setTheme(next))
+    }
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || calm) apply()
+    else document.startViewTransition(apply)
   }, [])
 
   return { theme, toggle }

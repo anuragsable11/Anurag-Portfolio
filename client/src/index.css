@@ -59,7 +59,6 @@
   --brand-fg: #f6f3ec; /* navy on a teal fill (6.8:1) */
   --brand-soft: rgba(28, 27, 25, 0.06);
   --brand-border: rgba(28, 27, 25, 0.25);
-  --seal: #b7282e; /* the AS mark in the navbar */
   --navy: #b7282e; /* what a primary button turns to under the pointer */
   --on-navy: #ffffff;
 
@@ -127,7 +126,6 @@
   --brand-fg: #151412;
   --brand-soft: rgba(235, 229, 218, 0.08);
   --brand-border: rgba(235, 229, 218, 0.3);
-  --seal: #d64a3f;
   --navy: #e8655a;
   --on-navy: #151412;
 
@@ -161,7 +159,6 @@
   --gutter: clamp(20px, 4vw, 80px);
   /* The hero character's stage grows with the screen. */
   --stage-h: clamp(340px, 30vw + 40px, 600px);
-  --nav-h: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Where one section gives way to the next, the edge between them is
@@ -181,6 +178,14 @@
   --edge-layers-shade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 140' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%' y='-60%' width='120%' height='220%'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3CclipPath id='n'%3E%3Cpath d='M-40 0V60L0 60C180 80 420 86 640 74C860 62 1000 50 1180 54C1270 56 1380 62 1440 64L1480 64V0Z'/%3E%3C/clipPath%3E%3CclipPath id='c1'%3E%3Cpath d='M-40 140V22L0 22C220 40 460 46 700 32C900 20 1060 8 1240 12C1330 14 1400 20 1440 22L1480 22V140Z'/%3E%3C/clipPath%3E%3CclipPath id='c2'%3E%3Cpath d='M-40 140V40L0 40C200 60 440 66 660 52C880 38 1020 28 1200 32C1290 34 1380 40 1440 42L1480 42V140Z'/%3E%3C/clipPath%3E%3CclipPath id='c3'%3E%3Cpath d='M-40 140V60L0 60C180 80 420 86 640 74C860 62 1000 50 1180 54C1270 56 1380 62 1440 64L1480 64V140Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23n)'%3E%3Cpath d='M-40 140V22L0 22C220 40 460 46 700 32C900 20 1060 8 1240 12C1330 14 1400 20 1440 22L1480 22V140Z' fill='%231e2a36' fill-opacity='.2'/%3E%3Cpath d='M-40 140V40L0 40C200 60 440 66 660 52C880 38 1020 28 1200 32C1290 34 1380 40 1440 42L1480 42V140Z' fill='%231e2a36' fill-opacity='.45'/%3E%3C/g%3E%3Cg clip-path='url(%23c1)'%3E%3Cpath d='M-40 0V22L0 22C220 40 460 46 700 32C900 20 1060 8 1240 12C1330 14 1400 20 1440 22L1480 22V0Z' transform='translate(0 5)' fill='%23000' fill-opacity='0.16' filter='url(%23b)'/%3E%3C/g%3E%3Cg clip-path='url(%23c2)'%3E%3Cpath d='M-40 0V40L0 40C200 60 440 66 660 52C880 38 1020 28 1200 32C1290 34 1380 40 1440 42L1480 42V0Z' transform='translate(0 5)' fill='%23000' fill-opacity='0.2' filter='url(%23b)'/%3E%3C/g%3E%3Cg clip-path='url(%23c3)'%3E%3Cpath d='M-40 0V60L0 60C180 80 420 86 640 74C860 62 1000 50 1180 54C1270 56 1380 62 1440 64L1480 64V0Z' transform='translate(0 6)' fill='%23000' fill-opacity='0.38' filter='url(%23b)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
+/* With the index strip down the left edge (see "Index"), wide screens keep
+   a wider margin, so the strip never crowds the page. */
+@media (min-width: 1025px) {
+  :root {
+    --gutter: clamp(84px, 2vw + 58px, 108px);
+  }
+}
+
 /* ============================================================
    Reset & base
    ============================================================ */
@@ -197,7 +202,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 24px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -333,8 +337,7 @@ main:focus {
    ============================================================ */
 /* Full width at every size, a fluid gutter in from each edge. */
 /* Full width up to 1600px, then centred: on big screens the columns stay
-   together instead of drifting to the far edges. The navbar (.nav-inner)
-   keeps the same edges. */
+   together instead of drifting to the far edges. */
 .container {
   width: 100%;
   max-width: 1600px;
@@ -658,203 +661,245 @@ main:focus {
 }
 
 /* ============================================================
-   Navbar
+   Index — the page's navigation, in place of a top bar
    ============================================================ */
-.nav {
+/* A slim strip of paper down the left edge: my avatar (back to the
+   start), each section by its icon, then the theme and my resume. It
+   floats over whatever passes beneath, so it brings its own paper and
+   hairline. */
+.rail {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--nav-h);
   z-index: 100;
+  top: 50%;
+  left: 18px;
+  translate: 0 -50%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  border-bottom: 1px solid transparent;
-  transition: background 0.25s ease, border-color 0.25s ease;
-  /* Drops in on the first paint (rise-in is defined with the hero). */
-  --rise: -80px;
-  animation: rise-in 0.7s var(--ease) backwards;
+  gap: 4px;
+  width: 48px;
+  padding: 5px 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: 0 16px 36px -20px rgba(28, 27, 25, 0.4);
+  animation: rail-in 0.7s var(--ease) 0.2s backwards;
 }
 
-/* Scrolled, the bar is solid paper: nothing shows through it, not even the
-   big white headings of the navy band. Not frosted glass either: blurring
-   whatever scrolls beneath it cost integrated GPUs every frame of a scroll. */
-.nav.scrolled {
-  background: var(--bg);
-  border-bottom-color: var(--border);
-  box-shadow: 0 10px 24px -20px rgba(0, 0, 0, 0.35);
+@keyframes rail-in {
+  from {
+    opacity: 0.01;
+    transform: translateX(-14px);
+  }
 }
 
-.nav-inner {
-  width: 100%;
-  max-width: 1600px;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+/* My avatar, ringed in the red while the opening screen is in view. */
+.rail-home {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.rail-home img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.3s var(--ease);
+}
+
+.rail-home:hover img,
+.rail-home.active img {
+  outline-color: var(--highlight);
+}
+
+.rail-links {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
 }
 
-.nav-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+/* A section by its icon: the current one in the red, with a tick on the
+   strip's edge like a bookmark. */
+.rail-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--muted-fg);
+  transition: color 0.3s var(--ease);
 }
 
-/* The wordmark in Mincho beside the seal; its domain in the red. */
-.nav-wordmark {
-  color: var(--display);
-  font-family: var(--serif);
-  font-size: 1.14rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0;
+.rail-icon {
+  flex-shrink: 0;
 }
 
-.nav-tld {
+.rail-link:hover,
+.rail-link.active {
   color: var(--highlight);
 }
 
-/* The monogram as a hanko: white letters on a square seal of the red. */
-.nav-mark {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  background: var(--seal);
-  color: #fff;
-  font-family: var(--serif);
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: clamp(2px, 1vw, 14px);
-}
-
-.nav-link {
-  position: relative;
-  padding: 8px 8px;
-  font-family: var(--heading);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--muted-fg);
-  transition: color 0.3s var(--ease);
-  z-index: 1;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--fg);
-}
-
-/* The current section is underlined in the teal; the bar slides from link
-   to link. */
-.nav-pill {
+.rail-link.active::before {
+  content: '';
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--brand);
-  z-index: -1;
+  top: 10px;
+  bottom: 10px;
+  left: -4px;
+  width: 2px;
+  background: var(--highlight);
 }
 
-.nav-cta .btn {
-  padding: 10px 18px;
+/* Its name, beside the strip, on hover or keyboard focus. */
+.rail-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 14px);
+  translate: -4px -50%;
+  padding: 6px 10px;
+  border: 1px solid var(--border-hi);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--fg);
+  font-family: var(--heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease), translate 0.2s var(--ease);
 }
 
-.nav-cta {
+.rail-link:hover .rail-label,
+.rail-link:focus-visible .rail-label {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* The theme and the resume, under a short hairline. */
+.rail-tools {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
+  width: 30px;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
 }
 
 .theme-toggle,
-.nav-toggle {
+.rail-resume {
   width: 36px;
   height: 36px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
+  border: 1px solid transparent;
   border-radius: 4px;
-  border: 1px solid var(--border-hi);
-  background: var(--card);
-  color: var(--fg);
+  color: var(--muted-fg);
   transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 
 .theme-toggle:hover,
-.nav-toggle:hover {
-  border-color: var(--fg);
-}
-
-.nav-toggle {
-  display: none;
-}
-
-.nav-mobile {
-  position: fixed;
-  top: var(--nav-h);
-  left: 0;
-  right: 0;
-  z-index: 99;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.nav-mobile ul {
-  padding: 12px 24px 22px;
-  display: grid;
-  gap: 2px;
-}
-
-/* The sheet's links; the current one is marked with a bar of the teal. */
-.nav-mobile a {
-  display: block;
-  padding: 13px 8px;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--heading);
-  font-size: 1rem;
-  font-weight: 600;
+.rail-resume:hover {
+  border-color: var(--border-hi);
   color: var(--fg);
-  transition: color 0.3s var(--ease), box-shadow 0.3s var(--ease), padding 0.3s var(--ease);
 }
 
-.nav-mobile a:hover,
-.nav-mobile a.active {
-  padding-left: 16px;
-  color: var(--brand-text);
-  box-shadow: inset 3px 0 0 var(--brand);
+/* Narrow screens: the same index as a small bar along the bottom, within
+   a thumb's reach, the current section's name beside its icon. The bar
+   stands in for the back-to-top button (its avatar goes back up), and the
+   page ends clear of it. */
+@media (max-width: 1024px) {
+  .rail {
+    top: auto;
+    bottom: 14px;
+    left: 50%;
+    translate: -50% 0;
+    flex-direction: row;
+    gap: 2px;
+    width: auto;
+    padding: 3px 6px;
+    animation-name: dock-in;
+  }
+
+  .rail-links {
+    flex-direction: row;
+  }
+
+  .rail-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    min-width: 38px;
+    padding-inline: 8px;
+  }
+
+  .rail-link.active::before {
+    top: auto;
+    right: 10px;
+    bottom: -4px;
+    left: 10px;
+    width: auto;
+    height: 2px;
+  }
+
+  .rail-label {
+    position: static;
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 1;
+    translate: none;
+  }
+
+  .rail-link.active .rail-label {
+    display: inline;
+  }
+
+  .rail-tools {
+    flex-direction: row;
+    width: auto;
+    margin: 0 0 0 2px;
+    padding: 0 0 0 4px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  /* (It also takes the back-to-top button's place: see Responsive.) */
+  .rail-resume {
+    display: none;
+  }
 }
 
-/* The resume button keeps its own look: the link rules above must not
-   reach it. */
-.nav-mobile .btn,
-.nav-mobile .btn:hover {
-  display: flex;
-  width: 100%;
-  margin-top: 16px;
-  padding: 14px 18px;
-  border-bottom: 0;
-  box-shadow: none;
-  color: var(--brand-fg);
+/* The smallest phones: icons only. */
+@media (max-width: 359px) {
+  .rail-link.active .rail-label {
+    display: none;
+  }
 }
 
-/* Dims the page under the open sheet; a tap on it closes the menu. */
-.nav-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 98;
-  background: rgba(0, 0, 0, 0.5);
+@keyframes dock-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(14px);
+  }
 }
 
 /* ============================================================
@@ -882,7 +927,7 @@ main:focus {
   flex-direction: column;
   align-items: flex-start;
   align-self: center;
-  padding: calc(var(--nav-h) + 40px) clamp(24px, 4vw, 72px) 56px 0;
+  padding: 56px clamp(24px, 4vw, 72px) 56px 0;
 }
 
 /* The hero's two halves rise in from the first paint, before any JavaScript.
@@ -1017,14 +1062,14 @@ main:focus {
   background: #e4dccc;
 }
 
-/* Its head a little under the navbar, and never wider than the page. */
+/* Its head a little under the top of the screen, never wider than the page. */
 .hero-page img {
   position: absolute;
   bottom: 0;
   left: 50%;
   width: auto;
   max-width: none;
-  height: min(calc(100% - var(--nav-h) - 9svh), calc(var(--page-w) * 1.16));
+  height: min(calc(100% - 9svh - 40px), calc(var(--page-w) * 1.16));
   translate: -50% 0;
   filter: drop-shadow(0 18px 26px rgba(28, 27, 25, 0.24));
 }
@@ -2261,6 +2306,116 @@ a.contact-link:hover .contact-link-value {
 }
 
 /* ============================================================
+   Section switching
+   ============================================================ */
+/* Crossing into the next section, it takes over: its content rises into
+   place out of a fade while the content above sinks back and dims, and
+   the photo slides further under the About sheet. Both sides are driven by
+   the same thing, the incoming section's top travelling up the screen, so
+   the hand-over keeps exact pace with the scroll (wheel, trackpad or
+   finger) and never runs on a clock of its own. Scroll-driven, it runs off
+   the main thread.
+
+   Only content moves, never a section: the paper sheets and their edges
+   stay put, and no section becomes a container for the samurai's fixed
+   corner dock (in About his spot stays, only the words move). Browsers
+   without scroll-driven animations, and visitors who prefer less motion,
+   get the page as it was. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main {
+      timeline-scope: --into-about, --into-skills, --into-projects, --into-contact;
+    }
+
+    #about {
+      view-timeline: --into-about block;
+    }
+
+    #skills {
+      view-timeline: --into-skills block;
+    }
+
+    #projects {
+      view-timeline: --into-projects block;
+    }
+
+    #contact {
+      view-timeline: --into-contact block;
+    }
+
+    /* Leaving the hero: the words sink and dim (after their first-paint
+       rise), the photo slides on under the About sheet. */
+    .hero-lines.hero-enter {
+      animation: rise-in 0.8s var(--ease) 0.1s backwards, section-leave linear forwards;
+      animation-timeline: auto, --into-about;
+      animation-range: normal, entry 25% entry 100%;
+    }
+
+    .hero-page {
+      animation: section-tuck linear forwards;
+      animation-timeline: --into-about;
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Arriving with the section's top, leaving with the next one's. */
+    #about .about-copy,
+    #skills .skills-stage,
+    #projects > .container {
+      animation: section-arrive linear both, section-leave linear forwards;
+      animation-range: entry 0% entry 70%, entry 25% entry 100%;
+    }
+
+    /* Leaving, content shrinks back toward its own top, so it never
+       reaches into the next section (Skills ends flush on Projects). */
+    .hero-lines,
+    #about .about-copy,
+    #skills .skills-stage,
+    #projects > .container {
+      transform-origin: 50% 0;
+    }
+
+    #about .about-copy {
+      animation-timeline: --into-about, --into-skills;
+    }
+
+    #skills .skills-stage {
+      animation-timeline: --into-skills, --into-projects;
+    }
+
+    #projects > .container {
+      animation-timeline: --into-projects, --into-contact;
+    }
+
+    /* The last section only arrives. */
+    #contact > .container {
+      animation: section-arrive linear both;
+      animation-timeline: --into-contact;
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes section-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(90px);
+  }
+}
+
+@keyframes section-leave {
+  to {
+    opacity: 0.25;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes section-tuck {
+  to {
+    transform: translateY(120px);
+  }
+}
+
+/* ============================================================
    Responsive
    ============================================================ */
 @media (max-width: 1024px) {
@@ -2280,7 +2435,7 @@ a.contact-link:hover .contact-link-value {
   }
 
   .hero-lines {
-    padding: calc(var(--nav-h) + 52px) var(--gutter) 0;
+    padding: 52px var(--gutter) 0;
   }
 
   .hero-name {
@@ -2297,30 +2452,22 @@ a.contact-link:hover .contact-link-value {
   }
 }
 
-/* On phones the gutter is narrower than the back-to-top button, so its
-   right edge lines up with the content edge instead. */
-@media (max-width: 640px) {
+/* Where the index is a bar along the bottom, its avatar goes back to the
+   top, so the back-to-top button stands down, and the page ends clear of
+   the bar. */
+@media (max-width: 1024px) {
   .to-top {
-    right: var(--gutter);
-    bottom: 20px;
-  }
-}
-
-@media (max-width: 860px) {
-  .nav-links,
-  .nav-cta .btn {
     display: none;
   }
 
-  .nav-toggle {
-    display: grid;
+  .footer {
+    padding-bottom: 96px;
   }
 }
 
 /* Touch screens: every control gets a full fingertip (44px). */
 @media (pointer: coarse) {
   .theme-toggle,
-  .nav-toggle,
   .social-btn,
   .to-top,
   .modal-close,
@@ -2339,10 +2486,6 @@ a.contact-link:hover .contact-link-value {
     min-height: 44px;
   }
 
-  .nav-logo {
-    padding-block: 7px;
-  }
-
   /* The zoom button keeps its gap from the larger close button. */
   @media (max-width: 760px) {
     .billboard-zoom {
@@ -2354,6 +2497,14 @@ a.contact-link:hover .contact-link-value {
 /* ============================================================
    Motion preferences
    ============================================================ */
+/* Switching the theme, the old page fades into the new one (see useTheme),
+   a little slower than the browser's default, so it reads as one move. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

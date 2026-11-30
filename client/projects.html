@@ -28,7 +28,8 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -572,18 +573,12 @@
       }
 
       /* A monogram stands in for a portrait. */
+      /* My avatar, as in the portfolio's navbar. */
       .avatar {
         flex-shrink: 0;
         width: 52px;
         height: 52px;
-        display: grid;
-        place-items: center;
-        border-radius: 3px;
-        background: #f4f2ef;
-        color: #000;
-        font-family: var(--serif);
-        font-size: 19px;
-        letter-spacing: 0.02em;
+        border-radius: 50%;
       }
 
       .who b {
@@ -1106,7 +1101,6 @@
         .avatar {
           width: 42px;
           height: 42px;
-          font-size: 16px;
         }
 
         .who b {
@@ -1359,7 +1353,7 @@
 
     <aside class="bio chrome">
       <div class="who">
-        <span class="avatar" aria-hidden="true">AS</span>
+        <img class="avatar" src="/src/assets/logo-avatar.webp" alt="" width="52" height="52" />
         <b>Anurag<em>Sable</em></b>
       </div>
       <p id="bioText"></p>

@@ -336,9 +336,11 @@ export default function SkillsSwarm({ centerRef }) {
       const titleY = title.top + title.height / 2 - (stage.top + h / 2)
       const clear = size * 0.55 + 8
       // Sideways the tiles keep inside the page's gutter (the CSS --gutter,
-      // clamp(20px, 4vw, 80px)) even as they float; up and down, a little
-      // under a tile's size from the stage edge.
-      const gutter = Math.min(80, Math.max(20, window.innerWidth * 0.04))
+      // read off a section's container, so they stay clear of the index
+      // strip too) even as they float; up and down, a little under a
+      // tile's size from the stage edge.
+      const box = document.querySelector('.container')
+      const gutter = (box && parseFloat(getComputedStyle(box).paddingLeft)) || 20
       const marginX = gutter + size / 2 + FLOAT
       const marginY = size * 0.62
       // The hint pill: about 38px tall, 22px off the bottom, ~250px wide.
