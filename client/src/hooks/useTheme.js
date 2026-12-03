@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { switchTheme } from '../lib/theme-switch.js'
+
+// The browser's own bars (a phone's address bar) take the page's colour
+// too. Keep in step with --page in index.css and the script in index.html.
+const BAR = { light: '#f6f3ec', dark: '#151412' }
 
 /**
  * Light/dark theme, persisted to localStorage.
@@ -16,6 +21,9 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.setAttribute('content', BAR[theme])
+    }
     try {
       localStorage.setItem('theme', theme)
     } catch {
@@ -23,18 +31,14 @@ export function useTheme() {
     }
   }, [theme])
 
-  // The whole page crossfades into the other theme (a view transition)
-  // instead of each colour snapping on its own; without view transitions,
-  // or for a visitor who prefers less motion, it simply switches.
-  const toggle = useCallback(() => {
+  // The other theme spreads out from the toggle (`from`) like ink on paper
+  // (see lib/theme-switch.js), instead of each colour snapping on its own.
+  const toggle = useCallback((from) => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
-    const apply = () => {
+    switchTheme(() => {
       document.documentElement.dataset.theme = next
       flushSync(() => setTheme(next))
-    }
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!document.startViewTransition || calm) apply()
-    else document.startViewTransition(apply)
+    }, from)
   }, [])
 
   return { theme, toggle }

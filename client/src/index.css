@@ -813,6 +813,76 @@ main:focus {
   color: var(--fg);
 }
 
+/* The theme's icon: a crescent moon in the light, the sun at night, and
+   one turns into the other. To the sun, the moon's shadow slides off, the
+   disc draws in, and the rays come out one by one; back to the moon, the
+   rays draw in, the disc grows, and the shadow slides over it. (The disc
+   shrinks by a scale, its line thickened to match.) */
+.theme-icon {
+  overflow: visible;
+  transition: scale 0.2s var(--ease);
+}
+
+.theme-toggle:active .theme-icon {
+  scale: 0.86;
+}
+
+.theme-disc,
+.theme-rays,
+.theme-rays line {
+  transform-origin: 12px 12px;
+}
+
+.theme-disc {
+  stroke-width: 2px;
+  transition: transform 0.45s var(--ease) 0.1s, stroke-width 0.45s var(--ease) 0.1s;
+}
+
+.theme-shadow {
+  transition: transform 0.5s var(--ease) 0.2s;
+}
+
+.theme-rays {
+  transform: rotate(-45deg);
+  transition: transform 0.35s var(--ease);
+}
+
+.theme-rays line {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.15s ease, transform 0.3s var(--ease);
+}
+
+:root[data-theme='dark'] .theme-disc {
+  transform: scale(0.6);
+  stroke-width: 3.33px;
+  transition-delay: 0.12s;
+}
+
+:root[data-theme='dark'] .theme-shadow {
+  transform: translate(9px, -9px);
+  transition: transform 0.4s var(--ease);
+}
+
+:root[data-theme='dark'] .theme-rays {
+  transform: none;
+  transition: transform 0.8s var(--ease) 0.2s;
+}
+
+:root[data-theme='dark'] .theme-rays line {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.2s ease, transform 0.45s var(--ease);
+  transition-delay: calc(0.22s + var(--i) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon,
+  .theme-icon * {
+    transition-delay: 0s !important;
+  }
+}
+
 /* Narrow screens: the same index as a small bar along the bottom, within
    a thumb's reach, the current section's name beside its icon. The bar
    stands in for the back-to-top button (its avatar goes back up), and the
@@ -2497,12 +2567,29 @@ a.contact-link:hover .contact-link-value {
 /* ============================================================
    Motion preferences
    ============================================================ */
-/* Switching the theme, the old page fades into the new one (see useTheme),
-   a little slower than the browser's default, so it reads as one move. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+/* Switching the theme (see lib/theme-switch.js), the new theme spreads out
+   from the toggle like ink on paper: the old page holds still, and the new
+   one shows through a mask of ink blots that the script grows. Until the
+   ink starts, the mask hides it all. The page stays clickable throughout. */
+:root[data-theme-switch]::view-transition {
+  pointer-events: none;
+}
+
+:root[data-theme-switch='ink']::view-transition-old(root),
+:root[data-theme-switch='ink']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-switch='ink']::view-transition-new(root) {
+  mask-image: linear-gradient(transparent, transparent);
+  mask-repeat: no-repeat;
+}
+
+/* For a visitor who prefers less motion, a short crossfade instead. */
+:root[data-theme-switch='fade']::view-transition-old(root),
+:root[data-theme-switch='fade']::view-transition-new(root) {
+  animation-duration: 0.3s;
 }
 
 @media (prefers-reduced-motion: reduce) {

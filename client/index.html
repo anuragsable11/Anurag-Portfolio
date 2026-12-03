@@ -93,12 +93,18 @@
     <script>
       // Resolve the theme before first paint so there is no flash of the wrong one.
       (function () {
+        var theme = 'light'
         try {
           var saved = localStorage.getItem('theme')
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-          document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light')
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light'
+          theme = saved || (prefersDark ? 'dark' : 'light')
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme
+        // The browser's bars take the chosen theme's page colour, not the
+        // system's (keep in step with useTheme.js).
+        var metas = document.querySelectorAll('meta[name="theme-color"]')
+        for (var i = 0; i < metas.length; i++) {
+          metas[i].setAttribute('content', theme === 'dark' ? '#151412' : '#f6f3ec')
         }
       })()
     </script>
